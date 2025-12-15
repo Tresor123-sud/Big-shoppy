@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Contact Us - Tresor's App</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/animations.css" />
+    <link rel="stylesheet" href="css/responsive.css" />
+    <link rel="stylesheet" href="css/components.css" />
+    <style>
+      .contact-section {
+        min-height: 80vh;
+        display: flex;
+        align-items: center;
+        padding: 4rem 0;
+      }
+
+      .contact-container {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 4rem;
+        align-items: start;
+      }
+
+      .contact-info {
+        display: flex;
+        flex-direction: column;
+        gap: 3rem;
+      }
+
+      .contact-title h1 {
+        font-size: 2.5rem;
+        margin-bottom: 1rem;
+        color: var(--primary);
+      }
+
+      .contact-title p {
+        font-size: 1.1rem;
+        color: var(--text-secondary);
+        line-height: 1.6;
+      }
+
+      .contact-methods {
+        display: flex;
+        flex-direction: column;
+        gap: 2rem;
+      }
+
+      .contact-method {
+        display: flex;
+        gap: 2rem;
+        padding: 2rem;
+        background: var(--surface);
+        border-radius: 12px;
+        border-left: 4px solid var(--primary);
+        transition: all 0.3s ease;
+      }
+
+      .contact-method:hover {
+        transform: translateX(10px);
+        box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+      }
+
+      .contact-method-icon {
+        font-size: 2.5rem;
+        flex-shrink: 0;
+      }
+
+      .contact-method-content h3 {
+        margin: 0 0 0.5rem 0;
+        color: var(--text-primary);
+        font-size: 1.2rem;
+      }
+
+      .contact-method-content p {
+        margin: 0 0 1rem 0;
+        color: var(--text-secondary);
+      }
+
+      .contact-method a {
+        display: inline-block;
+        padding: 0.75rem 1.5rem;
+        background: var(--primary);
+        color: white;
+        text-decoration: none;
+        border-radius: 8px;
+        transition: all 0.3s ease;
+        font-weight: 600;
+      }
+
+      .contact-method a:hover {
+        background: var(--accent);
+        transform: scale(1.05);
+      }
+
+      .contact-form-section {
+        background: var(--surface);
+        padding: 3rem;
+        border-radius: 12px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      }
+
+      .contact-form-section h2 {
+        margin: 0 0 2rem 0;
+        color: var(--primary);
+        font-size: 1.5rem;
+      }
+
+      .form-group {
+        margin-bottom: 1.5rem;
+      }
+
+      .form-group label {
+        display: block;
+        margin-bottom: 0.5rem;
+        color: var(--text-primary);
+        font-weight: 600;
+      }
+
+      .form-group input,
+      .form-group textarea {
+        width: 100%;
+        padding: 0.75rem 1rem;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        background: var(--background);
+        color: var(--text-primary);
+        font-family: inherit;
+        font-size: 1rem;
+        transition: border-color 0.3s ease;
+      }
+
+      .form-group input:focus,
+      .form-group textarea:focus {
+        outline: none;
+        border-color: var(--primary);
+        box-shadow: 0 0 0 3px rgba(var(--primary-rgb), 0.1);
+      }
+
+      .form-group textarea {
+        resize: vertical;
+        min-height: 150px;
+      }
+
+      .contact-form-section .btn {
+        width: 100%;
+      }
+
+      .info-box {
+        background: linear-gradient(
+          135deg,
+          var(--primary) 0%,
+          var(--accent) 100%
+        );
+        color: white;
+        padding: 2rem;
+        border-radius: 12px;
+        margin-bottom: 2rem;
+      }
+
+      .info-box h3 {
+        margin: 0 0 0.5rem 0;
+      }
+
+      .info-box p {
+        margin: 0;
+        font-size: 0.95rem;
+        opacity: 0.95;
+      }
+
+      @media (max-width: 768px) {
+        .contact-container {
+          grid-template-columns: 1fr;
+          gap: 2rem;
+        }
+
+        .contact-title h1 {
+          font-size: 2rem;
+        }
+
+        .contact-form-section {
+          padding: 2rem;
+        }
+
+        .contact-method {
+          gap: 1.5rem;
+          padding: 1.5rem;
+        }
+
+        .contact-method-icon {
+          font-size: 2rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Header -->
+    <header class="header sticky">
+      <nav class="navbar">
+        <div class="container">
+          <a href="index.html" class="nav-brand">Tresor's App</a>
+          <div class="nav-search">
+            <input
+              type="search"
+              placeholder="Search products..."
+              id="searchInput"
+              autocomplete="off"
+            />
+            <div class="search-suggestions" id="searchSuggestions"></div>
+          </div>
+          <div class="nav-actions">
+            <button class="nav-icon" id="wishlistBtn" title="Wishlist">
+              <span class="icon">❤</span>
+              <span class="badge" id="wishlistCount">0</span>
+            </button>
+            <button class="nav-icon" id="cartBtn" title="Shopping Cart">
+              <span class="icon">🛒</span>
+              <span class="badge" id="cartCount">0</span>
+            </button>
+          </div>
+          <button class="mobile-menu-toggle" id="mobileMenuBtn">☰</button>
+        </div>
+      </nav>
+
+      <!-- Category Navigation -->
+      <div class="category-nav">
+        <div class="container">
+          <button class="category-btn" id="categoryFilterBtn">
+            📁 Categories
+          </button>
+          <div class="category-list" id="categoryList"></div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Breadcrumb -->
+    <section class="breadcrumb-section">
+      <div class="container">
+        <div class="breadcrumb-list">
+          <a href="index.html" class="breadcrumb-item">Home</a>
+          <span class="breadcrumb-separator">/</span>
+          <span>Contact Us</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Content -->
+    <main>
+      <section class="contact-section">
+        <div class="container">
+          <div class="contact-container">
+            <!-- Contact Info -->
+            <div class="contact-info">
+              <div class="contact-title">
+                <h1>Get in Touch</h1>
+                <p>
+                  Have questions or need assistance? We're here to help! Reach
+                  out to us through any of the channels below.
+                </p>
+              </div>
+
+              <div class="contact-methods">
+                <!-- WhatsApp Contact -->
+                <div class="contact-method">
+                  <div class="contact-method-icon">💬</div>
+                  <div class="contact-method-content">
+                    <h3>WhatsApp Chat</h3>
+                    <p>Message us directly on WhatsApp for quick responses</p>
+                    <a
+                      href="https://wa.me/237671693467?text=Hello%20Tresor's%20App"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      Chat on WhatsApp
+                    </a>
+                  </div>
+                </div>
+
+                <!-- Email Contact -->
+                <div class="contact-method">
+                  <div class="contact-method-icon">✉️</div>
+                  <div class="contact-method-content">
+                    <h3>Email Us</h3>
+                    <p>Send us an email and we'll get back to you ASAP</p>
+                    <a href="mailto:tresorright@gmail.com">
+                      tresorright@gmail.com
+                    </a>
+                  </div>
+                </div>
+
+                <!-- Phone Contact -->
+                <div class="contact-method">
+                  <div class="contact-method-icon">📞</div>
+                  <div class="contact-method-content">
+                    <h3>Phone</h3>
+                    <p>Call us during business hours</p>
+                    <a href="tel:+237671693467">+237 671 693 467</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Contact Form -->
+            <div class="contact-form-section">
+              <div class="info-box">
+                <h3>Quick Contact</h3>
+                <p>
+                  Fill out the form below and we'll respond within 24 hours.
+                </p>
+              </div>
+
+              <form id="contactForm">
+                <div class="form-group">
+                  <label for="name">Your Name</label>
+                  <input
+                    type="text"
+                    id="name"
+                    name="name"
+                    required
+                    placeholder="John Doe"
+                  />
+                </div>
+
+                <div class="form-group">
+                  <label for="email">Your Email</label>
+                  <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    required
+                    placeholder="you@example.com"
+                  />
+                </div>
+
+                <div class="form-group">
+                  <label for="subject">Subject</label>
+                  <input
+                    type="text"
+                    id="subject"
+                    name="subject"
+                    required
+                    placeholder="What is this about?"
+                  />
+                </div>
+
+                <div class="form-group">
+                  <label for="message">Message</label>
+                  <textarea
+                    id="message"
+                    name="message"
+                    required
+                    placeholder="Your message..."
+                  ></textarea>
+                </div>
+
+                <button type="submit" class="btn btn-primary">
+                  Send Message
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-content">
+          <div class="footer-column">
+            <h3>About Tresor's App</h3>
+            <p>
+              Your trusted online store for quality products at amazing prices.
+            </p>
+          </div>
+          <div class="footer-column">
+            <h3>Quick Links</h3>
+            <ul>
+              <li><a href="products.html">All Products</a></li>
+              <li><a href="cart.html">Shopping Cart</a></li>
+              <li><a href="account.html">My Account</a></li>
+              <li><a href="wishlist.html">Wishlist</a></li>
+            </ul>
+          </div>
+          <div class="footer-column">
+            <h3>Customer Service</h3>
+            <ul>
+              <li><a href="contact.html">Contact Us</a></li>
+              <li><a href="#">FAQ</a></li>
+              <li><a href="#">Shipping Info</a></li>
+              <li><a href="#">Returns</a></li>
+            </ul>
+          </div>
+          <div class="footer-column">
+            <h3>Follow Us</h3>
+            <div class="social-links">
+              <a href="#" class="social-icon">FB</a>
+              <a href="#" class="social-icon">IG</a>
+              <a href="#" class="social-icon">TW</a>
+            </div>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>&copy; 2024 Tresor's App. All rights reserved.</p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Mini Cart Sidebar -->
+    <div class="mini-cart" id="miniCart">
+      <div class="mini-cart-header">
+        <h3>Shopping Cart</h3>
+        <button class="close-btn" id="closeMiniCart">×</button>
+      </div>
+      <div class="mini-cart-items" id="miniCartItems">
+        <!-- Dynamically populated -->
+      </div>
+      <div class="mini-cart-footer">
+        <div class="mini-cart-total">
+          <span>Subtotal:</span>
+          <span id="miniCartTotal">$0.00</span>
+        </div>
+        <a href="cart.html" class="btn btn-secondary btn-block">View Cart</a>
+        <a href="checkout.html" class="btn btn-primary btn-block">Checkout</a>
+      </div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- Back to Top Button -->
+    <button class="back-to-top" id="backToTop" title="Back to top">↑</button>
+
+    <script src="js/data.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/search.js"></script>
+    <script src="js/main.js"></script>
+    <script>
+      // Handle contact form submission
+      document
+        .getElementById("contactForm")
+        .addEventListener("submit", function (e) {
+          e.preventDefault();
+
+          const formData = {
+            name: document.getElementById("name").value,
+            email: document.getElementById("email").value,
+            subject: document.getElementById("subject").value,
+            message: document.getElementById("message").value,
+          };
+
+          // Log the form data (in production, send to backend)
+          console.log("Contact form submitted:", formData);
+
+          // Show success message
+          showToast("Message received! We'll get back to you soon.", "success");
+
+          // Reset form
+          this.reset();
+        });
+    </script>
+  </body>
+</html>

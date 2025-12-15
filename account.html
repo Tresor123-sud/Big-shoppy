@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Account - Tresor's App</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/animations.css" />
+    <link rel="stylesheet" href="css/responsive.css" />
+    <link rel="stylesheet" href="css/components.css" />
+  </head>
+  <body>
+    <!-- Header -->
+    <header class="header sticky">
+      <nav class="navbar">
+        <div class="container">
+          <a href="index.html" class="nav-brand">Tresor's App</a>
+          <div class="nav-search">
+            <input
+              type="search"
+              placeholder="Search products..."
+              id="searchInput"
+              autocomplete="off"
+            />
+            <div class="search-suggestions" id="searchSuggestions"></div>
+          </div>
+          <div class="nav-actions">
+            <button class="nav-icon" id="wishlistBtn" title="Wishlist">
+              <span class="icon">❤</span>
+              <span class="badge" id="wishlistCount">0</span>
+            </button>
+            <button class="nav-icon" id="cartBtn" title="Shopping Cart">
+              <span class="icon">🛒</span>
+              <span class="badge" id="cartCount">0</span>
+            </button>
+          </div>
+          <button class="mobile-menu-toggle" id="mobileMenuBtn">☰</button>
+        </div>
+      </nav>
+    </header>
+
+    <!-- Breadcrumb -->
+    <div class="breadcrumb">
+      <div class="container">
+        <a href="index.html">Home</a>
+        <span>/</span>
+        <span>My Account</span>
+      </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="container">
+      <div class="account-layout">
+        <!-- Sidebar -->
+        <aside class="account-sidebar">
+          <div class="user-profile">
+            <div class="user-avatar">👤</div>
+            <h3 id="userName">User Name</h3>
+            <p id="userEmail">user@email.com</p>
+          </div>
+
+          <nav class="account-menu">
+            <a href="#" class="menu-item active" data-section="profile">
+              <span class="icon">ℹ</span>
+              <span>Profile</span>
+            </a>
+            <a href="#" class="menu-item" data-section="orders">
+              <span class="icon">📦</span>
+              <span>Orders</span>
+            </a>
+            <a href="#" class="menu-item" data-section="addresses">
+              <span class="icon">📍</span>
+              <span>Addresses</span>
+            </a>
+            <a href="#" class="menu-item" data-section="password">
+              <span class="icon">🔒</span>
+              <span>Change Password</span>
+            </a>
+            <a href="settings.html" class="menu-item">
+              <span class="icon">⚙️</span>
+              <span>Settings</span>
+            </a>
+            <button class="menu-item logout-btn" id="logoutBtn">
+              <span class="icon">🚪</span>
+              <span>Logout</span>
+            </button>
+          </nav>
+        </aside>
+
+        <!-- Content -->
+        <main class="account-content">
+          <!-- Profile Section -->
+          <section class="account-section active" id="profileSection">
+            <h2>Profile Information</h2>
+            <form class="account-form" id="profileForm">
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="accFirstName">First Name</label>
+                  <input type="text" id="accFirstName" />
+                </div>
+                <div class="form-group">
+                  <label for="accLastName">Last Name</label>
+                  <input type="text" id="accLastName" />
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="accEmail">Email Address</label>
+                <input type="email" id="accEmail" />
+              </div>
+
+              <div class="form-group">
+                <label for="accPhone">Phone Number</label>
+                <input type="tel" id="accPhone" />
+              </div>
+
+              <button type="submit" class="btn btn-primary">
+                Save Changes
+              </button>
+            </form>
+          </section>
+
+          <!-- Orders Section -->
+          <section class="account-section" id="ordersSection">
+            <h2>Order History</h2>
+            <div class="orders-list" id="ordersList">
+              <!-- Dynamically populated -->
+            </div>
+          </section>
+
+          <!-- Addresses Section -->
+          <section class="account-section" id="addressesSection">
+            <h2>Saved Addresses</h2>
+            <div class="addresses-list" id="addressesList">
+              <!-- Dynamically populated -->
+            </div>
+            <button class="btn btn-secondary" id="addAddressBtn">
+              Add Address
+            </button>
+          </section>
+
+          <!-- Change Password Section -->
+          <section class="account-section" id="passwordSection">
+            <h2>Change Password</h2>
+            <form class="account-form" id="passwordForm">
+              <div class="form-group">
+                <label for="currentPassword">Current Password</label>
+                <input type="password" id="currentPassword" required />
+              </div>
+
+              <div class="form-group">
+                <label for="newPassword">New Password</label>
+                <input type="password" id="newPassword" required />
+              </div>
+
+              <div class="form-group">
+                <label for="confirmPassword">Confirm Password</label>
+                <input type="password" id="confirmPassword" required />
+              </div>
+
+              <button type="submit" class="btn btn-primary">
+                Update Password
+              </button>
+            </form>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- Back to Top Button -->
+    <button class="back-to-top" id="backToTop" title="Back to top">↑</button>
+
+    <script src="js/data.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/search.js"></script>
+    <script src="js/main.js"></script>
+  </body>
+</html>

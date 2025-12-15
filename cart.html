@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Shopping Cart - Tresor's App</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/animations.css" />
+    <link rel="stylesheet" href="css/responsive.css" />
+    <link rel="stylesheet" href="css/components.css" />
+  </head>
+  <body>
+    <!-- Header -->
+    <header class="header sticky">
+      <nav class="navbar">
+        <div class="container">
+          <a href="index.html" class="nav-brand">Tresor's App</a>
+          <div class="nav-search">
+            <input
+              type="search"
+              placeholder="Search products..."
+              id="searchInput"
+              autocomplete="off"
+            />
+            <div class="search-suggestions" id="searchSuggestions"></div>
+          </div>
+          <div class="nav-actions">
+            <button class="nav-icon" id="wishlistBtn" title="Wishlist">
+              <span class="icon">❤</span>
+              <span class="badge" id="wishlistCount">0</span>
+            </button>
+            <button class="nav-icon" id="cartBtn" title="Shopping Cart">
+              <span class="icon">🛒</span>
+              <span class="badge" id="cartCount">0</span>
+            </button>
+          </div>
+          <button class="mobile-menu-toggle" id="mobileMenuBtn">☰</button>
+        </div>
+      </nav>
+    </header>
+
+    <!-- Breadcrumb -->
+    <div class="breadcrumb">
+      <div class="container">
+        <a href="index.html">Home</a>
+        <span>/</span>
+        <span>Shopping Cart</span>
+      </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="container">
+      <h1>Shopping Cart</h1>
+
+      <div class="cart-layout">
+        <!-- Cart Items -->
+        <div class="cart-items-section">
+          <div class="cart-items" id="cartItems">
+            <!-- Dynamically populated -->
+          </div>
+
+          <!-- Empty Cart Message -->
+          <div class="empty-cart hidden" id="emptyCart">
+            <div class="empty-state">
+              <p>Your cart is empty</p>
+              <a href="products.html" class="btn btn-primary"
+                >Continue Shopping</a
+              >
+            </div>
+          </div>
+        </div>
+
+        <!-- Cart Summary -->
+        <aside class="cart-summary">
+          <h2>Order Summary</h2>
+
+          <div class="summary-item">
+            <span>Subtotal:</span>
+            <span id="summarySubtotal">$0.00</span>
+          </div>
+
+          <div class="summary-item">
+            <span>Shipping:</span>
+            <span id="summaryShipping">$0.00</span>
+          </div>
+
+          <div class="summary-item">
+            <span>Tax:</span>
+            <span id="summaryTax">$0.00</span>
+          </div>
+
+          <div class="summary-item total">
+            <span>Total:</span>
+            <span id="summaryTotal">$0.00</span>
+          </div>
+
+          <!-- Coupon -->
+          <div class="coupon-section">
+            <label for="couponCode">Have a coupon?</label>
+            <div class="coupon-input">
+              <input type="text" id="couponCode" placeholder="Enter code" />
+              <button class="btn btn-secondary" id="applyCoupon">Apply</button>
+            </div>
+          </div>
+
+          <!-- Checkout Button -->
+          <a href="checkout.html" class="btn btn-primary btn-block btn-lg"
+            >Proceed to Checkout</a
+          >
+          <a href="products.html" class="btn btn-secondary btn-block"
+            >Continue Shopping</a
+          >
+        </aside>
+      </div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- Back to Top Button -->
+    <button class="back-to-top" id="backToTop" title="Back to top">↑</button>
+
+    <script src="js/data.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/search.js"></script>
+    <script src="js/main.js"></script>
+  </body>
+</html>

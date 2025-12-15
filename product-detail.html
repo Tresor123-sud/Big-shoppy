@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Product Details - Tresor's App</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/animations.css" />
+    <link rel="stylesheet" href="css/responsive.css" />
+    <link rel="stylesheet" href="css/components.css" />
+  </head>
+  <body>
+    <!-- Header -->
+    <header class="header sticky">
+      <nav class="navbar">
+        <div class="container">
+          <a href="index.html" class="nav-brand">Tresor's App</a>
+          <div class="nav-search">
+            <input
+              type="search"
+              placeholder="Search products..."
+              id="searchInput"
+              autocomplete="off"
+            />
+            <div class="search-suggestions" id="searchSuggestions"></div>
+          </div>
+          <div class="nav-actions">
+            <button class="nav-icon" id="wishlistBtn" title="Wishlist">
+              <span class="icon">❤</span>
+              <span class="badge" id="wishlistCount">0</span>
+            </button>
+            <button class="nav-icon" id="cartBtn" title="Shopping Cart">
+              <span class="icon">🛒</span>
+              <span class="badge" id="cartCount">0</span>
+            </button>
+          </div>
+          <button class="mobile-menu-toggle" id="mobileMenuBtn">☰</button>
+        </div>
+      </nav>
+    </header>
+
+    <!-- Breadcrumb -->
+    <div class="breadcrumb">
+      <div class="container">
+        <a href="index.html">Home</a>
+        <span>/</span>
+        <a href="products.html">Products</a>
+        <span>/</span>
+        <span id="breadcrumbProduct">Product</span>
+      </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="container">
+      <div class="product-detail-layout" id="productDetailLayout">
+        <!-- Dynamically populated -->
+      </div>
+
+      <!-- Related Products -->
+      <section class="section">
+        <h2 class="section-title">You Might Also Like</h2>
+        <div class="product-grid" id="relatedProducts">
+          <!-- Dynamically populated -->
+        </div>
+      </section>
+    </div>
+
+    <!-- Mini Cart Sidebar -->
+    <div class="mini-cart" id="miniCart">
+      <div class="mini-cart-header">
+        <h3>Shopping Cart</h3>
+        <button class="close-btn" id="closeMiniCart">×</button>
+      </div>
+      <div class="mini-cart-items" id="miniCartItems">
+        <!-- Dynamically populated -->
+      </div>
+      <div class="mini-cart-footer">
+        <div class="mini-cart-total">
+          <span>Subtotal:</span>
+          <span id="miniCartTotal">$0.00</span>
+        </div>
+        <a href="cart.html" class="btn btn-secondary btn-block">View Cart</a>
+        <a href="checkout.html" class="btn btn-primary btn-block">Checkout</a>
+      </div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- Back to Top Button -->
+    <button class="back-to-top" id="backToTop" title="Back to top">↑</button>
+
+    <script src="js/data.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/search.js"></script>
+    <script src="js/products.js"></script>
+  </body>
+</html>

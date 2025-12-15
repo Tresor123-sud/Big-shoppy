@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Products - Tresor's App</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/animations.css" />
+    <link rel="stylesheet" href="css/responsive.css" />
+    <link rel="stylesheet" href="css/products-simple.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div
+        class="container"
+        style="
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 1rem;
+        "
+      >
+        <h1 style="margin: 0; display: flex; align-items: center; gap: 12px">
+          <a href="/" style="display: inline-block">
+            <img
+              src="images/header-logo.png"
+              alt="Tresor's App"
+              class="site-title-image"
+            />
+          </a>
+          <span class="sr-only">Products</span>
+        </h1>
+        <button
+          class="nav-icon"
+          id="cartBtn"
+          title="Shopping Cart"
+          style="display: flex; align-items: center; gap: 0.35rem"
+        >
+          <span class="icon">🛒</span>
+          <span class="badge" id="cartCount">0</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="container" style="padding: 16px 12px">
+      <!-- Minimal products grid: JS will render product cards into this container -->
+      <div id="productsGrid" class="product-grid"></div>
+
+      <!-- Pagination container -->
+      <div id="pagination" class="pagination" style="margin-top: 18px"></div>
+    </main>
+
+    <!-- Mini Cart Sidebar -->
+    <div class="mini-cart" id="miniCart">
+      <div class="mini-cart-header">
+        <h3>Shopping Cart</h3>
+        <button class="close-btn" id="closeMiniCart">×</button>
+      </div>
+      <div class="mini-cart-items" id="miniCartItems">
+        <!-- Dynamically populated -->
+      </div>
+      <div class="mini-cart-footer">
+        <div class="mini-cart-total">
+          <span>Subtotal:</span>
+          <span id="miniCartTotal">$0.00</span>
+        </div>
+        <a href="cart.html" class="btn btn-secondary btn-block">View Cart</a>
+        <a href="checkout.html" class="btn btn-primary btn-block">Checkout</a>
+      </div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- Back to Top Button -->
+    <button class="back-to-top" id="backToTop" title="Back to top">↑</button>
+
+    <script src="js/products-data.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/render-products.js"></script>
+  </body>
+</html>

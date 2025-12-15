@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Checkout - Tresor's App</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/animations.css" />
+    <link rel="stylesheet" href="css/responsive.css" />
+    <link rel="stylesheet" href="css/components.css" />
+  </head>
+  <body>
+    <!-- Header -->
+    <header class="header sticky">
+      <nav class="navbar">
+        <div class="container">
+          <a href="index.html" class="nav-brand">Tresor's App</a>
+          <div class="nav-actions">
+            <button class="nav-icon" id="cartBtn" title="Shopping Cart">
+              <span class="icon">🛒</span>
+              <span class="badge" id="cartCount">0</span>
+            </button>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <!-- Breadcrumb -->
+    <div class="breadcrumb">
+      <div class="container">
+        <a href="index.html">Home</a>
+        <span>/</span>
+        <a href="cart.html">Cart</a>
+        <span>/</span>
+        <span>Checkout</span>
+      </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="container">
+      <h1>Checkout</h1>
+
+      <!-- Progress Steps -->
+      <div class="checkout-steps">
+        <div class="step active">
+          <div class="step-number">1</div>
+          <div class="step-title">Shipping</div>
+        </div>
+        <div class="step">
+          <div class="step-number">2</div>
+          <div class="step-title">Payment</div>
+        </div>
+        <div class="step">
+          <div class="step-number">3</div>
+          <div class="step-title">Review</div>
+        </div>
+      </div>
+
+      <div class="checkout-layout">
+        <!-- Checkout Form -->
+        <form class="checkout-form" id="checkoutForm">
+          <!-- Shipping Information -->
+          <section class="checkout-section" id="shippingSection">
+            <h2>Shipping Information</h2>
+
+            <div class="form-group">
+              <label for="firstName">First Name *</label>
+              <input type="text" id="firstName" required />
+            </div>
+
+            <div class="form-group">
+              <label for="lastName">Last Name *</label>
+              <input type="text" id="lastName" required />
+            </div>
+
+            <div class="form-group">
+              <label for="email">Email Address *</label>
+              <input type="email" id="email" required />
+            </div>
+
+            <div class="form-group">
+              <label for="phone">Phone Number *</label>
+              <input type="tel" id="phone" required />
+            </div>
+
+            <div class="form-group">
+              <label for="address">Street Address *</label>
+              <input type="text" id="address" required />
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="city">City *</label>
+                <input type="text" id="city" required />
+              </div>
+              <div class="form-group">
+                <label for="state">State/Province *</label>
+                <input type="text" id="state" required />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="zipcode">ZIP/Postal Code *</label>
+                <input type="text" id="zipcode" required />
+              </div>
+              <div class="form-group">
+                <label for="country">Country *</label>
+                <input type="text" id="country" required />
+              </div>
+            </div>
+
+            <div class="form-group checkbox">
+              <input type="checkbox" id="billingSame" />
+              <label for="billingSame">Billing address same as shipping</label>
+            </div>
+          </section>
+
+          <!-- Billing Information -->
+          <section class="checkout-section hidden" id="billingSection">
+            <h2>Billing Information</h2>
+
+            <div class="form-group">
+              <label for="billFirstName">First Name *</label>
+              <input type="text" id="billFirstName" />
+            </div>
+
+            <div class="form-group">
+              <label for="billLastName">Last Name *</label>
+              <input type="text" id="billLastName" />
+            </div>
+
+            <div class="form-group">
+              <label for="billAddress">Street Address *</label>
+              <input type="text" id="billAddress" />
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="billCity">City *</label>
+                <input type="text" id="billCity" />
+              </div>
+              <div class="form-group">
+                <label for="billState">State/Province *</label>
+                <input type="text" id="billState" />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="billZipcode">ZIP/Postal Code *</label>
+                <input type="text" id="billZipcode" />
+              </div>
+              <div class="form-group">
+                <label for="billCountry">Country *</label>
+                <input type="text" id="billCountry" />
+              </div>
+            </div>
+          </section>
+
+          <!-- Payment Method -->
+          <section class="checkout-section">
+            <h2>Payment Method</h2>
+
+            <div class="payment-methods">
+              <label class="payment-method">
+                <input type="radio" name="paymentMethod" value="card" checked />
+                <span>Credit/Debit Card</span>
+              </label>
+              <label class="payment-method">
+                <input type="radio" name="paymentMethod" value="paypal" />
+                <span>PayPal</span>
+              </label>
+            </div>
+
+            <!-- Card Form -->
+            <div id="cardForm" class="card-form">
+              <div class="form-group">
+                <label for="cardName">Cardholder Name *</label>
+                <input type="text" id="cardName" required />
+              </div>
+
+              <div class="form-group">
+                <label for="cardNumber">Card Number *</label>
+                <input
+                  type="text"
+                  id="cardNumber"
+                  placeholder="1234 5678 9012 3456"
+                  required
+                />
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="cardExpiry">Expiry Date *</label>
+                  <input
+                    type="text"
+                    id="cardExpiry"
+                    placeholder="MM/YY"
+                    required
+                  />
+                </div>
+                <div class="form-group">
+                  <label for="cardCVV">CVV *</label>
+                  <input type="text" id="cardCVV" placeholder="123" required />
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Terms and Conditions -->
+          <section class="checkout-section">
+            <div class="form-group checkbox">
+              <input type="checkbox" id="agreeTerms" required />
+              <label for="agreeTerms"
+                >I agree to the terms and conditions</label
+              >
+            </div>
+          </section>
+
+          <!-- Action Buttons -->
+          <div class="checkout-actions">
+            <a href="cart.html" class="btn btn-secondary">Back to Cart</a>
+            <button type="submit" class="btn btn-primary btn-lg">
+              Place Order
+            </button>
+          </div>
+        </form>
+
+        <!-- Order Summary Sidebar -->
+        <aside class="checkout-summary">
+          <h2>Order Summary</h2>
+
+          <div class="order-items" id="orderItems">
+            <!-- Dynamically populated -->
+          </div>
+
+          <div class="summary-item">
+            <span>Subtotal:</span>
+            <span id="checkoutSubtotal">$0.00</span>
+          </div>
+
+          <div class="summary-item">
+            <span>Shipping:</span>
+            <span id="checkoutShipping">$0.00</span>
+          </div>
+
+          <div class="summary-item">
+            <span>Tax:</span>
+            <span id="checkoutTax">$0.00</span>
+          </div>
+
+          <div class="summary-item total">
+            <span>Total:</span>
+            <span id="checkoutTotal">$0.00</span>
+          </div>
+        </aside>
+      </div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script src="js/data.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/search.js"></script>
+    <script src="js/checkout.js"></script>
+  </body>
+</html>
